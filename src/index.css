@@ -1,0 +1,148 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-canvas: 241 248 233;
+  --color-surface: 255 255 255;
+  --color-surface-muted: 247 251 243;
+  --color-surface-strong: 228 238 220;
+  --color-line: 215 204 200;
+  --color-line-strong: 188 170 164;
+  --color-primary: 76 175 80;
+  --color-primary-soft: 129 199 132;
+  --color-primary-strong: 56 142 60;
+  --color-accent: 255 112 67;
+  --color-accent-soft: 255 228 219;
+  --color-success: 102 187 106;
+  --color-warning: 255 202 40;
+  --color-danger: 232 92 74;
+  --color-info: 41 182 246;
+  --color-text: 62 39 35;
+  --color-text-muted: 93 64 55;
+  --color-text-soft: 141 110 99;
+  --color-inverse: 255 255 255;
+  --font-brand: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", sans-serif;
+  --font-body: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", sans-serif;
+  --radius-panel: 30px;
+  --radius-card: 22px;
+  --radius-pill: 999px;
+  --shadow-surface: 0 20px 54px rgba(44, 40, 33, 0.08);
+  --shadow-floating: 0 24px 72px rgba(44, 40, 33, 0.12);
+  --shadow-inset: inset 0 1px 0 rgba(255, 255, 255, 0.8);
+  --space-section: clamp(4rem, 7vw, 6rem);
+  --space-block: clamp(1.4rem, 2.5vw, 2.1rem);
+  --space-cluster: clamp(0.75rem, 1.4vw, 1rem);
+  --space-panel: clamp(1.15rem, 1.8vw, 1.6rem);
+  --layout-max-width: 1180px;
+  --layout-wide-width: 1320px;
+  --layout-rail-width: 320px;
+  --font-size-hero: clamp(3rem, 5vw, 5.1rem);
+  --font-size-title: clamp(2rem, 3vw, 3.2rem);
+  --font-size-section: clamp(1.45rem, 2vw, 2.05rem);
+  --font-size-body: 1rem;
+  --font-size-caption: 0.875rem;
+  --surface-pattern:
+    radial-gradient(circle at 15% 20%, rgba(255, 255, 255, 0.72) 0, transparent 30%),
+    radial-gradient(circle at 80% 12%, rgba(255, 112, 67, 0.18) 0, transparent 20%),
+    linear-gradient(135deg, rgba(76, 175, 80, 0.08), rgba(255, 255, 255, 0.35) 60%);
+  --surface-spotlight:
+    radial-gradient(circle at top right, rgba(255, 255, 255, 0.55), transparent 45%),
+    linear-gradient(160deg, rgba(255, 202, 40, 0.14), transparent 56%);
+}
+
+@layer base {
+  * {
+    border-color: rgb(var(--color-line) / 1);
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-canvas font-body text-primary-text antialiased;
+    margin: 0;
+    min-height: 100vh;
+    background-image: var(--surface-pattern);
+    background-attachment: fixed;
+  }
+
+  #root {
+    min-height: 100vh;
+  }
+
+  button,
+  input,
+  textarea,
+  select {
+    font: inherit;
+  }
+
+  a {
+    @apply text-primary transition-colors duration-200 hover:text-primary-strong;
+  }
+}
+
+@layer components {
+  .app-shell {
+    background-image: var(--surface-pattern);
+  }
+
+  .theme-card {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .theme-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: var(--surface-spotlight);
+    opacity: 0.9;
+    pointer-events: none;
+  }
+
+  .theme-card > * {
+    position: relative;
+    z-index: 1;
+  }
+
+  .prose-theme {
+    --tw-prose-body: rgb(var(--color-text-muted) / 1);
+    --tw-prose-headings: rgb(var(--color-text) / 1);
+    --tw-prose-lead: rgb(var(--color-text-muted) / 1);
+    --tw-prose-links: rgb(var(--color-primary) / 1);
+    --tw-prose-bold: rgb(var(--color-text) / 1);
+    --tw-prose-counters: rgb(var(--color-text-soft) / 1);
+    --tw-prose-bullets: rgb(var(--color-primary) / 0.4);
+    --tw-prose-hr: rgb(var(--color-line) / 1);
+    --tw-prose-quotes: rgb(var(--color-text) / 1);
+    --tw-prose-quote-borders: rgb(var(--color-primary) / 0.18);
+    --tw-prose-captions: rgb(var(--color-text-soft) / 1);
+    --tw-prose-code: rgb(var(--color-text) / 1);
+    --tw-prose-pre-code: rgb(var(--color-inverse) / 1);
+    --tw-prose-pre-bg: rgb(var(--color-primary-strong) / 1);
+    --tw-prose-th-borders: rgb(var(--color-line) / 1);
+    --tw-prose-td-borders: rgb(var(--color-line) / 0.5);
+  }
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgb(var(--color-surface-muted) / 1);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgb(var(--color-primary) / 0.45);
+  border-radius: 999px;
+  border: 2px solid rgb(var(--color-surface-muted) / 1);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgb(var(--color-primary-strong) / 0.7);
+}
